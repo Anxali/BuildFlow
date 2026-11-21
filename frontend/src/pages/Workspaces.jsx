@@ -34,19 +34,19 @@ function Workspaces() {
     return (
         <div className="outer-container">
             <div className="main-container">
-                <h1>My Workspaces</h1>
+                <h1 data-testid="heading-workspaces">My Workspaces</h1>
 
-                <button onClick={()=>{setShowForm(true);}}>+ Create New </button>
+                <button data-testid="button-create-workspace" onClick={()=>{setShowForm(true);}}>+ Create New </button>
 
                 {showForm && (
-                    <div className="create-form">
-                        <h3>Create Workspace</h3>
-                        <input type="text" placeholder="Workspace Name" value={name} onChange={(e)=>{setName(e.target.value)}}  />
-                        <textarea placeholder="Workspace Description" value={description} onChange={(e)=>{setDescription(e.target.value)}} />
-                        <button onClick={handleCreateWorkspace}>Create</button><button onClick={()=>{setShowForm(false)}}>Cancel</button>
+                    <div data-testid="form-create-workspace" className="create-form">
+                        <h3 data-testid="heading-create-workspace">Create Workspace</h3>
+                        <input data-testid="input-workspace-name" type="text" placeholder="Workspace Name" value={name} onChange={(e)=>{setName(e.target.value)}}  />
+                        <textarea data-testid="textarea-workspace-description" placeholder="Workspace Description" value={description} onChange={(e)=>{setDescription(e.target.value)}} />
+                        <button data-testid="button-submit-workspace" onClick={handleCreateWorkspace}>Create</button><button data-testid="button-cancel-workspace" onClick={()=>{setShowForm(false)}}>Cancel</button>
                     </div>
                 )}
-                <div className="workspace-card-container">
+                <div data-testid="workspace-card-container" className="workspace-card-container">
                 {workspaces.map((workspace)=>(
                     <WorkspaceCard key={workspace._id}
                     workspace={workspace} />

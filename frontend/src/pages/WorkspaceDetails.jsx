@@ -88,15 +88,15 @@ function WorkspaceDetails() {
         <div className="workspace-details-outer-container">
         <div className="workspace-details-container">
         <div>
-            <button onClick={()=>navigate(-1)}>back</button>
-            <h1>Workspace Details</h1>
+            <button data-testid="button-back-workspace" onClick={()=>navigate(-1)}>back</button>
+            <h1 data-testid="heading-workspace-details">Workspace Details</h1>
 
             {isEditing ? (<>
-            <input type="text" value={workspaceName} onChange={(e)=>{setWorkspaceName(e.target.value)}} />
-            <textarea value={workspaceDescription} onChange={(e)=>{setWorkspaceDescription(e.target.value)}}></textarea>
-            <button onClick={handleSaveEdit}>save</button><button onClick={()=>{setIsEditing(false)}}>cancel</button>
+            <input data-testid="input-edit-workspace-name" type="text" value={workspaceName} onChange={(e)=>{setWorkspaceName(e.target.value)}} />
+            <textarea data-testid="textarea-edit-workspace-description" value={workspaceDescription} onChange={(e)=>{setWorkspaceDescription(e.target.value)}}></textarea>
+            <button data-testid="button-save-workspace" onClick={handleSaveEdit}>save</button><button data-testid="button-cancel-edit-workspace" onClick={()=>{setIsEditing(false)}}>cancel</button>
             </>) : (<div className="workspace-details"><p>Workspace name: {workspace?.name}</p>
-            <p>Workspace description: {workspace?.description}</p></div>) }
+            <p data-testid="workspace-description">Workspace description: {workspace?.description}</p></div>) }
             
             <div className="project-card-container">
             <h2> Projects </h2>
@@ -109,19 +109,19 @@ function WorkspaceDetails() {
             }
             </div>
 
-            <button onClick={()=>{setShowForm(true)}}> +Create Project </button>
+            <button data-testid="button-create-project" onClick={()=>{setShowForm(true)}}> +Create Project </button>
 
             {showForm && (
-                <div>
+                <div data-testid="form-create-project">
                     <h3>Create Project</h3>
-                    <input type="text" placeholder="Project Name" value={name} onChange={(e)=>setName(e.target.value)} />
-                    <textarea placeholder="Project Description" value={description} onChange={(e)=>setDescription(e.target.value)} />
-                    <button onClick={handleProjectCreate}>Create</button>
-                    <button onClick={()=>{setShowForm(false)}}>Cancel</button>
+                    <input data-testid="input-project-name" type="text" placeholder="Project Name" value={name} onChange={(e)=>setName(e.target.value)} />
+                    <textarea data-testid="textarea-project-description" placeholder="Project Description" value={description} onChange={(e)=>setDescription(e.target.value)} />
+                    <button data-testid="button-submit-project" onClick={handleProjectCreate}>Create</button>
+                    <button data-testid="button-cancel-project" onClick={()=>{setShowForm(false)}}>Cancel</button>
                 </div>
             )}
 
-            <div className="workspace-edit-buttons"><button onClick={startEditing}>Edit Workspace</button><button>Archive workspace</button></div>
+            <div className="workspace-edit-buttons"><button data-testid="button-edit-workspace" onClick={startEditing}>Edit Workspace</button><button data-testid="button-archive-workspace">Archive workspace</button></div>
         </div>
         </div>
         </div>

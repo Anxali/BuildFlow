@@ -95,24 +95,24 @@ function TaskDetails() {
         <div className="task-details-outer-container">
         <div className="task-details-container">
 
-            <h1>Task Details</h1>
+            <h1 data-testid="heading-task-details">Task Details</h1>
             {isEditing ? (<>
-                    <input value={title} onChange={(e)=>setTitle(e.target.value)} />
-                    <textarea value={description} onChange={(e)=>setDescription(e.target.value)}/>
-                    <input value={assignee} onChange={(e) => setAssignee(e.target.value)}/>
-                    <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+                    <input data-testid="input-edit-task-title" value={title} onChange={(e)=>setTitle(e.target.value)} />
+                    <textarea data-testid="textarea-edit-task-description" value={description} onChange={(e)=>setDescription(e.target.value)}/>
+                    <input data-testid="input-edit-task-assignee" value={assignee} onChange={(e) => setAssignee(e.target.value)}/>
+                    <select data-testid="select-edit-task-priority" value={priority} onChange={(e) => setPriority(e.target.value)}>
                         <option value="Low">Low</option>
                         <option value="Medium">Medium</option>
                         <option value="High">High</option>
                     </select>
-                    <button onClick={handleSaveEdit}>save</button> <button onClick={cancelEdit}>cancel</button>
+                    <button data-testid="button-save-task" onClick={handleSaveEdit}>save</button> <button data-testid="button-cancel-edit-task" onClick={cancelEdit}>cancel</button>
                 </>) : 
             
                 (<>
-                    <h3>{task.title}</h3>
-                    <p>{task.description}</p>
-                    <p>Assignee: {task.assignee}</p>
-                    <p className="task-priority">Priority: {task.priority}</p>
+                    <h3 data-testid="task-detail-title">{task.title}</h3>
+                    <p data-testid="task-detail-description">{task.description}</p>
+                    <p data-testid="task-detail-assignee">Assignee: {task.assignee}</p>
+                    <p data-testid="task-detail-priority" className="task-priority">Priority: {task.priority}</p>
                 </>)}
             
             <h3>Comments: </h3>
@@ -121,26 +121,26 @@ function TaskDetails() {
                     <li key={comment._id}>{comment.text}</li>
                 ))}
             </ul>
-            <button onClick={()=>{setShowCommentForm(true)}}>add comments</button>
+            <button data-testid="button-add-comment" onClick={()=>{setShowCommentForm(true)}}>add comments</button>
             {showCommentForm && <div>
-                    <textarea value={commentText} onChange={(e)=>{setCommentText(e.target.value)}} placeholder="Enter a comment"/>
-                    <button onClick={handleAddComment}>post</button><button onClick={()=>{setShowCommentForm(false)}}>cancel</button>
+                    <textarea data-testid="textarea-task-comment" value={commentText} onChange={(e)=>{setCommentText(e.target.value)}} placeholder="Enter a comment"/>
+                    <button data-testid="button-post-comment" onClick={handleAddComment}>post</button><button data-testid="button-cancel-comment" onClick={()=>{setShowCommentForm(false)}}>cancel</button>
                 </div>}
-            <p className="task-status">Status: {task?.status}</p>
-            <button onClick={()=>setShowStatusDropdown(!showStatusDropdown)}>update status</button>
+            <p data-testid="task-status" className="task-status">Status: {task?.status}</p>
+            <button data-testid="button-update-status" onClick={()=>setShowStatusDropdown(!showStatusDropdown)}>update status</button>
             {showStatusDropdown && 
                 <div className="task-status-options">{statuses.map((status)=>{
-                    return <button key={status} onClick={()=>{setShowStatusDropdown(false); handleUpdateStatus(status);}}>{status}</button>
+                    return <button data-testid={`button-status-${status.toLowerCase().replaceAll(" ", "-")}`} key={status} onClick={()=>{setShowStatusDropdown(false); handleUpdateStatus(status);}}>{status}</button>
                 })}</div>
             }
  
             <p>Created By: {task.createdBy}</p>
             <p>Created At: {task.createdAt}</p>
 
-            <button onClick={startEditing}>edit task</button>
+            <button data-testid="button-edit-task" onClick={startEditing}>edit task</button>
             
 
-            <button onClick={handleDeleteTask}>DELETE task</button>
+            <button data-testid="button-delete-task" onClick={handleDeleteTask}>DELETE task</button>
             
         </div>
         </div>

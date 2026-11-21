@@ -86,13 +86,13 @@ function ProjectDetails() {
         <div className="project-details-outer-container">
         <div className="project-details-container">
 
-            <button onClick={()=>navigate(-1)}>back</button>
-            <h1>Project Details</h1>
+            <button data-testid="button-back-project" onClick={()=>navigate(-1)}>back</button>
+            <h1 data-testid="heading-project-details">Project Details</h1>
 
             {isEditing ? (<>
-                <input type="text" value={projectName} onChange={(e)=>setProjectName(e.target.value)} />
-                <textarea value={projectDescription} onChange={(e)=>setProjectDescription(e.target.value)}></textarea>
-                <button onClick={handleSaveEdit}>save</button><button onClick={()=>{setIsEditing(false)}}>cancel</button>
+                <input data-testid="input-edit-project-name" type="text" value={projectName} onChange={(e)=>setProjectName(e.target.value)} />
+                <textarea data-testid="textarea-edit-project-description" value={projectDescription} onChange={(e)=>setProjectDescription(e.target.value)}></textarea>
+                <button data-testid="button-save-project" onClick={handleSaveEdit}>save</button><button data-testid="button-cancel-edit-project" onClick={()=>{setIsEditing(false)}}>cancel</button>
             </>) : (<div className="project-details"><h4>project name: {project?.name}</h4>
             <h4>project description: {project?.description}</h4></div>)}
             
@@ -103,19 +103,19 @@ function ProjectDetails() {
                 return (<TaskCard key={task._id} task={task}/>)
             })}
 
-            <button onClick={()=>setShowForm(true)}>Create Task</button>
+            <button data-testid="button-create-task" onClick={()=>setShowForm(true)}>Create Task</button>
 
             {showForm && (
-                <div>
+                <div data-testid="form-create-task">
                     <h3>Create task</h3>
-                    <input type="text" placeholder="title" value={title} onChange={(e)=>setTitle(e.target.value)}/>
-                    <textarea placeholder="description" value={description} onChange={(e)=>setDecription(e.target.value)}/>
-                    <button onClick={handleTaskCreation}>Create</button>
-                    <button onClick={()=>setShowForm(false)}>Cancel</button>
+                    <input data-testid="input-task-title" type="text" placeholder="title" value={title} onChange={(e)=>setTitle(e.target.value)}/>
+                    <textarea data-testid="textarea-task-description" placeholder="description" value={description} onChange={(e)=>setDecription(e.target.value)}/>
+                    <button data-testid="button-submit-task" onClick={handleTaskCreation}>Create</button>
+                    <button data-testid="button-cancel-task" onClick={()=>setShowForm(false)}>Cancel</button>
                 </div>
           
             )}
-            <button onClick={startEditing}>Edit project</button><button>Archive project</button>
+            <button data-testid="button-edit-project" onClick={startEditing}>Edit project</button><button data-testid="button-archive-project">Archive project</button>
 
         </div>
         </div>

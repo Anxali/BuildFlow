@@ -17,7 +17,7 @@ function Navbar(){
     return (
         <nav className="nav-container">
             <h2 className="heading">BuildFlow</h2>
-            <button onClick={handleLogout}>Logout</button>
+            <button data-testid="button-logout" onClick={handleLogout}>Logout</button>
         </nav>
     );
 }
