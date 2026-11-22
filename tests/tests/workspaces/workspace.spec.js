@@ -12,3 +12,5 @@ test('Create workspace without mandatory fields', async({page})=>{});
 test('Create workspace using special chars', async({page})=>{});
 
 test('Cancel Workspace creation', async({page})=>{});
+
+test('Validate create workspace form', async({page})=>{});

@@ -33,19 +33,64 @@ class WorkspacePage {
         this.project_description = page.getByTestId('project-description');
     }
 
-    async clickWorkspaceCards(){}
+    async clickWorkspaceCards(){
+        const count = this.workspace_card.count()
+        console.log('total workspaces: ', count);
+        const randomIndex = Math.floor(Math.random() * count);
+        await this.workspace_card.nth(randomIndex).click();
+        console.log(`clicked ${randomIndex}th workspace`);
+    }
 
-    async clickCreateWorkspace(){}
+    async clickCreateWorkspace(){
+        await this.btn_create_workspace.click();
+        console.log('Clicked create workspace button');
+    }
 
-    async createForm(){}
+    async assertCreateFormTitle(){
+        await expect(this.heading_create_workspace).toBeVisible();
+        console.log('Workspace title visible');
+    }
 
-    async enterWorkspaceName(){}
+    async assertCreateFormButtons(){
+        await expect(this.btn_submit_workspace).toBeVisible();
+        console.log('CREATE button visible');
+        await expect(this.btn_cancel_workspace).toBeVisible();
+        console.log('CANCEL button visible');
+    }
 
-    async enterWorkspaceDescription(){}
+    async assertCreateFormFields(){
+        await expect(this.input_workspace_name).toBeVisible();
+        console.log('input name field visible');
+        await expect(this.input_workspace_name).toBeEnabled();
+        console.log('input name field enable');
+        await expect(this.textarea_workspace_description).toBeVisible();
+        console.log('input description visible');
+        await expect(this.textarea_workspace_description).toBeEnabled();
+        console.log('input description enable');
+    }
 
-    async clickCancel(){}
+    async enterWorkspaceName(){
+        const randomNumber = Math.floor(Math.random()*1000000);
+        const workspaceName = `[Automation] Test Workspace ${randomNumber}`
+        await this.input_workspace_name.fill(workspaceName);
+        console.log(`entered workspace name: ${workspaceName}`);
+    }
 
-    async clickCreate(){}
+    async enterWorkspaceDescription(){
+        const workspaceDescription = "Workspace created automatically by Playwright test automation.";
+        await this.textarea_workspace_description.fill(workspaceDescription);
+        console.log(`entered description: ${workspaceDescription}`);
+    }
+
+    async clickCancel(){
+        await this.btn_cancel_workspace.click();
+        console.log('Clicked CANCEL button');
+    }
+
+    async clickCreate(){
+        await this.btn_create_workspace.click();
+        console.log('Clicked CREATE button');
+    }
 
 }
 
