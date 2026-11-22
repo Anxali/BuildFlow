@@ -1,6 +1,36 @@
-class WorkspacePage{
-    contructor(page){
-        
+class WorkspacePage {
+    constructor(page) {
+        this.page = page;
+        this.heading_workspaces = page.getByTestId('heading-workspaces');
+        this.btn_create_workspace = page.getByTestId('button-create-workspace');
+        this.form_create_workspace = page.getByTestId('form-create-workspace');
+        this.heading_create_workspace = page.getByTestId('heading-create-workspace');
+        this.input_workspace_name = page.getByTestId('input-workspace-name');
+        this.textarea_workspace_description = page.getByTestId('textarea-workspace-description');
+        this.btn_submit_workspace = page.getByTestId('button-submit-workspace');
+        this.btn_cancel_workspace = page.getByTestId('button-cancel-workspace');
+        this.workspace_card_container = page.getByTestId('workspace-card-container');
+        this.workspace_card = page.getByTestId('workspace-card');
+        this.workspace_card_by_id = page.locator('[data-testid^="workspace-card-"]');
+        this.workspace_name = page.getByTestId('workspace-name');
+        this.workspace_description = page.getByTestId('workspace-description');
+        this.btn_back_workspace = page.getByTestId('button-back-workspace');
+        this.heading_workspace_details = page.getByTestId('heading-workspace-details');
+        this.input_edit_workspace_name = page.getByTestId('input-edit-workspace-name');
+        this.textarea_edit_workspace_description = page.getByTestId('textarea-edit-workspace-description');
+        this.btn_save_workspace = page.getByTestId('button-save-workspace');
+        this.btn_cancel_edit_workspace = page.getByTestId('button-cancel-edit-workspace');
+        this.btn_create_project = page.getByTestId('button-create-project');
+        this.form_create_project = page.getByTestId('form-create-project');
+        this.input_project_name = page.getByTestId('input-project-name');
+        this.textarea_project_description = page.getByTestId('textarea-project-description');
+        this.btn_submit_project = page.getByTestId('button-submit-project');
+        this.btn_cancel_project = page.getByTestId('button-cancel-project');
+        this.btn_edit_workspace = page.getByTestId('button-edit-workspace');
+        this.btn_archive_workspace = page.getByTestId('button-archive-workspace');
+        this.project_card_by_id = page.locator('[data-testid^="project-card-"]');
+        this.project_name = page.getByTestId('project-name');
+        this.project_description = page.getByTestId('project-description');
     }
 }
 
