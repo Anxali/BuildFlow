@@ -32,6 +32,21 @@ class WorkspacePage {
         this.project_name = page.getByTestId('project-name');
         this.project_description = page.getByTestId('project-description');
     }
+
+    async clickWorkspaceCards(){}
+
+    async clickCreateWorkspace(){}
+
+    async createForm(){}
+
+    async enterWorkspaceName(){}
+
+    async enterWorkspaceDescription(){}
+
+    async clickCancel(){}
+
+    async clickCreate(){}
+
 }
 
 export default WorkspacePage;
