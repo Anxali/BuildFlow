@@ -1,7 +1,20 @@
-import { test, expect } from '@playwright/test'
-import WorkspacePage from '../../pages/WorkspacePage'
+import {test, expect} from '../../fixtures.js';
+import WorkspacePage from '../../pages/WorkspacePage';
+import LoginPage from '../../pages/LoginPage';
 
-test('Open existing workspace', async({page})=>{});
+test.beforeEach('Login', async({page, loginPage})=>{
+
+    await page.goto('http://localhost:5173/login');
+    await loginPage.enterEmail(secrets.validUser.email);
+    await loginPage.enterPassword(secrets.validUser.password);
+    await loginPage.clickLogin();
+    await expect(page).toHaveURL(/workspaces/);
+
+});
+
+test('Open existing workspace', async({workspacePage})=>{
+    await workspacePage.clickWorkspaceCards();
+});
 
 test('Navigate back to Workspaces page', async({page})=>{});
 
