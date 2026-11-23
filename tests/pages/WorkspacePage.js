@@ -1,3 +1,5 @@
+import {expect} from '@playwright/test'
+
 class WorkspacePage {
     constructor(page) {
         this.page = page;
@@ -31,14 +33,22 @@ class WorkspacePage {
         this.project_card_by_id = page.locator('[data-testid^="project-card-"]');
         this.project_name = page.getByTestId('project-name');
         this.project_description = page.getByTestId('project-description');
+        this.current_workspace_name = page.getByTestId('current-workspace-name');
+        this.current_workspace_description = page.getByTestId('current-workspace-description');
     }
 
     async clickWorkspaceCards(){
-        const count = this.workspace_card.count()
+        const count = await this.workspace_card.count();
         console.log('total workspaces: ', count);
         const randomIndex = Math.floor(Math.random() * count);
+        const curr_workspace_name = await this.workspace_name.nth(randomIndex).innerText();
+        const curr_workspace_desc = await this.workspace_description.nth(randomIndex).innerText();
         await this.workspace_card.nth(randomIndex).click();
-        console.log(`clicked ${randomIndex}th workspace`);
+        console.log(`clicked ${randomIndex}th workspace name:${curr_workspace_name} description:${curr_workspace_desc}`);
+        expect(await this.current_workspace_name.innerText()).toBe(curr_workspace_name);
+        expect(await this.current_workspace_description.innerText()).toBe(curr_workspace_desc);
+        
+        
     }
 
     async clickCreateWorkspace(){

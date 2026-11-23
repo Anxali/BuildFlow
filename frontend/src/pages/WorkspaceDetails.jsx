@@ -95,8 +95,8 @@ function WorkspaceDetails() {
             <input data-testid="input-edit-workspace-name" type="text" value={workspaceName} onChange={(e)=>{setWorkspaceName(e.target.value)}} />
             <textarea data-testid="textarea-edit-workspace-description" value={workspaceDescription} onChange={(e)=>{setWorkspaceDescription(e.target.value)}}></textarea>
             <button data-testid="button-save-workspace" onClick={handleSaveEdit}>save</button><button data-testid="button-cancel-edit-workspace" onClick={()=>{setIsEditing(false)}}>cancel</button>
-            </>) : (<div className="workspace-details"><p>Workspace name: {workspace?.name}</p>
-            <p data-testid="workspace-description">Workspace description: {workspace?.description}</p></div>) }
+            </>) : (<div className="workspace-details"><p>Workspace name: <span data-testid="current-workspace-name">{workspace?.name}</span></p>
+            <p>Workspace description: <span data-testid="current-workspace-description">{workspace?.description}</span></p></div>) }
             
             <div className="project-card-container">
             <h2> Projects </h2>

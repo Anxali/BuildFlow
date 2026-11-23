@@ -1,6 +1,10 @@
 import {test, expect} from '../../fixtures.js';
 import WorkspacePage from '../../pages/WorkspacePage';
 import LoginPage from '../../pages/LoginPage';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const secrets = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../secrets.json'), 'utf-8'));
 
 test.beforeEach('Login', async({page, loginPage})=>{
 
