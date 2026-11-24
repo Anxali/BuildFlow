@@ -19,6 +19,23 @@ class ProjectPage {
         this.btn_edit_project = page.getByTestId('button-edit-project');
         this.btn_archive_project = page.getByTestId('button-archive-project');
     }
+
+    async createProject(){}
+
+    async openProject(){}
+
+    async navigateBack(){}
+
+    async clickCreateProject(){}
+
+    async assertCreateProjectFields(){}
+
+    async assertCreateProjectButtons(){}
+
+    async cancelCreateProject(){}
+
+    async editProject(){}
+
 }
 
 export default ProjectPage;

@@ -22,6 +22,19 @@ class TaskPage {
         this.btn_edit_task = page.getByTestId('button-edit-task');
         this.btn_delete_task = page.getByTestId('button-delete-task');
     }
+
+    async openTask(){}
+
+    async createTask(){}
+
+    async editTask(){}
+
+    async navigateBack(){}
+
+    async assertCreateTaskForm(){}
+
+    async cancelTaskCreation(){}
+
 }
 
 export default TaskPage;

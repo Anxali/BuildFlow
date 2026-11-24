@@ -37,7 +37,6 @@ test('Create a new workspace', async({workspacePage})=>{
 test('Create workspace without mandatory fields', async({workspacePage})=>{
     await workspacePage.clickCreateWorkspace();
     await workspacePage.clickCreate();
-
 });
 
 test('Cancel Workspace creation', async({workspacePage})=>{

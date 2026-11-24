@@ -118,6 +118,8 @@ class WorkspacePage {
         console.log(`Workspace created successfully`);
     }
 
+    async editWorkspace(){}
+
 }
 
 export default WorkspacePage;
