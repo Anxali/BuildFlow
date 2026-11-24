@@ -20,14 +20,34 @@ test('Open existing workspace', async({workspacePage})=>{
     await workspacePage.clickWorkspaceCards();
 });
 
-test('Navigate back to Workspaces page', async({page})=>{});
+test('Navigate back to Workspaces page', async({workspacePage})=>{
+    await workspacePage.clickWorkspaceCards();
+    await workspacePage.clickBackButton();
+});
 
-test('Create a new workspace', async({page})=>{});
+test('Create a new workspace', async({workspacePage})=>{
+    await workspacePage.clickCreateWorkspace();
+    await workspacePage.assertCreateFormTitle();
+    await workspacePage.assertCreateFormButtons();
+    await workspacePage.assertCreateFormTitle();
+    await workspacePage.assertCreateFormFields();
+    await workspacePage.createWorkspace();
+});
 
-test('Create workspace without mandatory fields', async({page})=>{});
+test('Create workspace without mandatory fields', async({workspacePage})=>{
+    await workspacePage.clickCreateWorkspace();
+    await workspacePage.clickCreate();
 
-test('Create workspace using special chars', async({page})=>{});
+});
 
-test('Cancel Workspace creation', async({page})=>{});
+test('Cancel Workspace creation', async({workspacePage})=>{
+    await workspacePage.clickCreateWorkspace();
+    await workspacePage.clickCancel();
+});
 
-test('Validate create workspace form', async({page})=>{});
+test('Validate create workspace form', async({workspacePage})=>{
+    await workspacePage.clickCreateWorkspace();
+    await workspacePage.assertCreateFormTitle();
+    await workspacePage.assertCreateFormFields();
+    await workspacePage.assertCreateFormButtons();
+});

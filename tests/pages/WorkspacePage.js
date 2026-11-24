@@ -45,8 +45,8 @@ class WorkspacePage {
         const curr_workspace_desc = await this.workspace_description.nth(randomIndex).innerText();
         await this.workspace_card.nth(randomIndex).click();
         console.log(`clicked ${randomIndex}th workspace name:${curr_workspace_name} description:${curr_workspace_desc}`);
-        expect(await this.current_workspace_name.innerText()).toBe(curr_workspace_name);
-        expect(await this.current_workspace_description.innerText()).toBe(curr_workspace_desc);
+        await expect(this.current_workspace_name).toHaveText(curr_workspace_name);
+        await expect(this.current_workspace_description).toHaveText(curr_workspace_desc);
         
         
     }
@@ -84,12 +84,14 @@ class WorkspacePage {
         const workspaceName = `[Automation] Test Workspace ${randomNumber}`
         await this.input_workspace_name.fill(workspaceName);
         console.log(`entered workspace name: ${workspaceName}`);
+        return workspaceName;
     }
 
     async enterWorkspaceDescription(){
         const workspaceDescription = "Workspace created automatically by Playwright test automation.";
         await this.textarea_workspace_description.fill(workspaceDescription);
         console.log(`entered description: ${workspaceDescription}`);
+        return workspaceDescription;
     }
 
     async clickCancel(){
@@ -98,8 +100,22 @@ class WorkspacePage {
     }
 
     async clickCreate(){
-        await this.btn_create_workspace.click();
+        await this.btn_submit_workspace.click();
         console.log('Clicked CREATE button');
+    }
+
+    async clickBackButton(){
+        await this.btn_back_workspace.click();
+        await expect(this.heading_workspaces).toBeVisible();
+    }
+
+    async createWorkspace(){
+        const workspaceName = await this.enterWorkspaceName();
+        const workspaceDescription = await this.enterWorkspaceDescription();
+        await this.clickCreate();
+        const createdCard = this.workspace_card.filter({ hasText: workspaceName });
+        await expect(createdCard).toContainText(workspaceDescription);
+        console.log(`Workspace created successfully`);
     }
 
 }
