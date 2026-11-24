@@ -35,6 +35,16 @@ class TaskPage {
 
     async cancelTaskCreation(){}
 
+    async assertTaskDetails(){}
+
+    async updateTaskStatus(){}
+
+    async updateTaskPriority(){}
+
+    async addComment(){}
+
+    async deleteTask(){}
+
 }
 
 export default TaskPage;
