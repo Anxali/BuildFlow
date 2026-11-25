@@ -44,7 +44,7 @@ test('Cancel Workspace creation', async({workspacePage})=>{
     await workspacePage.clickCancel();
 });
 
-test('Validate create workspace form', async({workspacePage})=>{
+test('Validate create workspace form', async({workspacePage})=>{ //needs updation
     await workspacePage.clickCreateWorkspace();
     await workspacePage.assertCreateFormTitle();
     await workspacePage.assertCreateFormFields();

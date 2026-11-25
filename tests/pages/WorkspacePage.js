@@ -21,13 +21,7 @@ class WorkspacePage {
         this.input_edit_workspace_name = page.getByTestId('input-edit-workspace-name');
         this.textarea_edit_workspace_description = page.getByTestId('textarea-edit-workspace-description');
         this.btn_save_workspace = page.getByTestId('button-save-workspace');
-        this.btn_cancel_edit_workspace = page.getByTestId('button-cancel-edit-workspace');
-        this.btn_create_project = page.getByTestId('button-create-project');
-        this.form_create_project = page.getByTestId('form-create-project');
-        this.input_project_name = page.getByTestId('input-project-name');
-        this.textarea_project_description = page.getByTestId('textarea-project-description');
-        this.btn_submit_project = page.getByTestId('button-submit-project');
-        this.btn_cancel_project = page.getByTestId('button-cancel-project');
+        this.btn_cancel_edit_workspace = page.getByTestId('button-cancel-edit-workspace');   
         this.btn_edit_workspace = page.getByTestId('button-edit-workspace');
         this.btn_archive_workspace = page.getByTestId('button-archive-workspace');
         this.project_card_by_id = page.locator('[data-testid^="project-card-"]');
@@ -47,8 +41,6 @@ class WorkspacePage {
         console.log(`clicked ${randomIndex}th workspace name:${curr_workspace_name} description:${curr_workspace_desc}`);
         await expect(this.current_workspace_name).toHaveText(curr_workspace_name);
         await expect(this.current_workspace_description).toHaveText(curr_workspace_desc);
-        
-        
     }
 
     async clickCreateWorkspace(){

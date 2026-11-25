@@ -4,7 +4,7 @@ function ProjectCard({project}){
     const navigate = useNavigate();
 
     return (
-        <div data-testid={`project-card-${project._id}`} onClick={()=>{navigate(`/project/${project._id}`)}}>
+        <div data-testid={`project-card`} onClick={()=>{navigate(`/project/${project._id}`)}}>
             <h3 data-testid="project-name">{project.name}</h3>
             <p data-testid="project-description">{project.description}</p>
 
