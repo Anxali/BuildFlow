@@ -63,9 +63,19 @@ async function getCurrentUser(req, res){
 
 }
 
+async function getAllUsers(req, res){
+    const allUsers = await userModel.find();
+
+    return res.status(200).json({
+        message: "Fetched all users successfully",
+        users: allUsers
+    })
+}
+
 module.exports = {
     registerUser,
     loginUser,
     logoutUser,
-    getCurrentUser
+    getCurrentUser,
+    getAllUsers
 };

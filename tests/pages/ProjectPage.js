@@ -85,7 +85,7 @@ class ProjectPage {
         await this.btn_cancel_project.click();
     }
 
-    async editProject(){
+    async editProject(){   
     }
 
 }
