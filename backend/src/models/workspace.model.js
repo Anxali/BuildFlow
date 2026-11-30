@@ -23,12 +23,8 @@ const workspaceSchema = new mongoose.Schema({
     updatedAt: {
         type: Date,
         default: Date.now
-    },
-
-    members: {
-        type: [mongoose.Schema.Types.ObjectId],
-        ref: 'User'
     }
+    
 })
 
 module.exports = mongoose.model('Workspace', workspaceSchema);

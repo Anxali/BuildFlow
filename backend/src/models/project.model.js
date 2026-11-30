@@ -44,7 +44,12 @@ const projectSchema = new mongoose.Schema({
         type: String,
         enum: ['Not Started', 'In Progress', 'Completed', 'On Hold', 'Cancelled'],
         default: 'Not Started'
-    }
+    },
+
+    members: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+    }]
 })
 
 module.exports = mongoose.model('Project', projectSchema);

@@ -59,7 +59,7 @@ const taskSchema = new mongoose.Schema({
 
     project: {
         type: mongoose.Schema.ObjectId,
-        reference: 'Project',
+        ref: 'Project',
         required:true
     }
     

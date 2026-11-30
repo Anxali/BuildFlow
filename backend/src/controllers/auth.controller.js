@@ -64,7 +64,7 @@ async function getCurrentUser(req, res){
 }
 
 async function getAllUsers(req, res){
-    const allUsers = await userModel.find();
+    const allUsers = await userModel.find().select('name email');
 
     return res.status(200).json({
         message: "Fetched all users successfully",

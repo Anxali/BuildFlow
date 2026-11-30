@@ -14,8 +14,23 @@ function TaskDetails() {
     const [priority, setPriority] = useState("");
     const [showCommentForm, setShowCommentForm] = useState(false); 
     const [commentText, setCommentText] = useState("");
+    const [users, setUsers] = useState([]);
     const statuses = ["ToDo", "In Progress", "Done", "Blocked", "Cancelled", "Backlog"];
     const navigate = useNavigate();
+
+    async function fetchAllUsers() {
+        const response = await fetch('http://localhost:3000/api/user/get-all', {
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            return console.log(data.message);
+        }
+
+        setUsers(data.users);
+    }
 
     async function fetchTaskDetails(){
         const response = await fetch(`http://localhost:3000/api/task/get/${id}`, {credentials:"include"})
@@ -89,6 +104,7 @@ function TaskDetails() {
 
     useEffect(()=>{
         fetchTaskDetails();
+        fetchAllUsers();
     },[id])
 
     return(
@@ -99,7 +115,13 @@ function TaskDetails() {
             {isEditing ? (<>
                     <input data-testid="input-edit-task-title" value={title} onChange={(e)=>setTitle(e.target.value)} />
                     <textarea data-testid="textarea-edit-task-description" value={description} onChange={(e)=>setDescription(e.target.value)}/>
-                    <input data-testid="input-edit-task-assignee" value={assignee} onChange={(e) => setAssignee(e.target.value)}/>
+                    <select data-testid="input-edit-task-assignee" value={assignee?._id || assignee || ""} onChange={(e) => setAssignee(e.target.value)}>
+                        <option value="">Unassigned</option>
+                            {users.map((user) => (
+                                <option key={user._id} value={user._id}>
+                                    {user.name} ({user.email})
+                                </option>
+                    ))}</select>
                     <select data-testid="select-edit-task-priority" value={priority} onChange={(e) => setPriority(e.target.value)}>
                         <option value="Low">Low</option>
                         <option value="Medium">Medium</option>
