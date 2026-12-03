@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const secrets = JSON.parse(
     fs.readFileSync(
-        path.resolve(__dirname, '../../../../secrets.json'),
+        path.resolve(__dirname, '../../../secrets.json'),
         'utf-8'
     )
 );
