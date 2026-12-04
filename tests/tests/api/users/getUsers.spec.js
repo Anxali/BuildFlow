@@ -24,3 +24,7 @@ test('GET all users', async ({request}) => {
     expect(data.message).toBe('Fetched all users successfully');
     expect(Array.isArray(data.users)).toBeTruthy();
 })
+
+test("GET current user", async ({request})=>{
+    
+})
