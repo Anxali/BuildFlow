@@ -7,7 +7,7 @@ function WorkspaceCard({workspace}){
     return (
         <> 
         <div data-testid="workspace-card" className="workspace-card">
-            <div data-testid={`workspace-card-${workspace._id}`} onClick={()=>{navigate(`/workspace/${workspace._id}`)}}>
+            <div data-testid={`workspace-card-${workspace._id}`} className="workspace-card-content" onClick={()=>{navigate(`/workspace/${workspace._id}`)}}>
                 <h3 data-testid="workspace-name">{workspace.name}</h3>
                 <p data-testid="workspace-description">{workspace.description}</p>
             </div>

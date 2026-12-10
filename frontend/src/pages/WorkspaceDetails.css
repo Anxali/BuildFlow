@@ -3,20 +3,58 @@
     color: aliceblue;
     justify-content: center;
     align-items: center;
-    padding: 1rem;
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2rem);
     background-color: var(--green-one);
-    width: 60%;
+    width: min(100%, 1100px);
     border-radius: 1rem;
 }
 
 .workspace-details-outer-container{
     display: flex;
     justify-content: center;
+    min-width: 0;
 }
 
 .project-card-container{
-    display: flex;
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    gap: 1rem;
+}
+
+.project-card-container > h2,
+.project-card-container > p {
+    grid-column: 1 / -1;
+}
+
+.project-card {
+    min-width: 0;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.9rem;
+    background: rgba(9, 20, 19, 0.32);
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.project-card:hover {
+    border-color: rgba(176, 228, 204, 0.42);
+    background: rgba(64, 138, 113, 0.17);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.project-card h3 {
+    margin: 0 0 0.45rem;
+    color: var(--lightest-green);
+    overflow-wrap: anywhere;
+}
+
+.project-card p {
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .workspace-edit-buttons{
@@ -31,4 +69,14 @@
     flex-direction: column;
     gap: 2px;
     padding: 8px;
+}
+
+@media (max-width: 560px) {
+    .workspace-details-container {
+        width: 100%;
+    }
+
+    .project-card-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

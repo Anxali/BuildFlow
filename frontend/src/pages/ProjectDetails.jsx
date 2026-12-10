@@ -99,9 +99,13 @@ function ProjectDetails() {
 
             <h3>Tasks</h3>
 
-            {tasks.length === 0 ? <p>No tasks.</p> : tasks.map((task)=>{
-                return (<TaskCard key={task._id} task={task}/>)
-            })}
+            {tasks.length === 0 ? <p>No tasks.</p> : (
+                <div className="task-card-container">
+                    {tasks.map((task)=>{
+                        return (<TaskCard key={task._id} task={task}/>)
+                    })}
+                </div>
+            )}
 
             <button data-testid="button-create-task" onClick={()=>setShowForm(true)}>Create Task</button>
 
